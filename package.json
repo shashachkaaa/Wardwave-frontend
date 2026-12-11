@@ -2,15 +2,15 @@
   "name": "@remnawave/frontend",
   "version": "3.4.11",
   "private": false,
-  "homepage": "https://github.com/remnawave",
+  "homepage": "https://github.com/shashachkaaa/Wardwave-frontend",
   "bugs": {
-    "url": "https://github.com/remnawave/frontend/issues"
+    "url": "https://github.com/shashachkaaa/Wardwave-frontend/issues"
   },
   "license": "AGPL-3.0-only",
   "author": "REMNAWAVE <github.com/remnawave>",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/remnawave/frontend.git"
+    "url": "git+https://github.com/shashachkaaa/Wardwave-frontend.git"
   },
   "type": "module",
   "scripts": {
