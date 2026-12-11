@@ -30,7 +30,8 @@
     "lint": "oxlint --format=stylish",
     "lint:fix": "oxlint --fix",
     "check": "oxfmt --check && oxlint",
-    "fix": "oxfmt && oxlint --fix"
+    "fix": "oxfmt && oxlint --fix",
+    "prestart:build": "node scripts/wardwave-branding.mjs"
   },
   "dependencies": {
     "@dnd-kit/abstract": "^0.5.0",

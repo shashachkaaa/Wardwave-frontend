@@ -37,22 +37,12 @@
             "sizes": "512x512",
             "type": "image/png",
             "purpose": "maskable"
-        }
-    ],
-    "screenshots": [
-        {
-            "src": "/favicons/preview_web.jpg",
-            "sizes": "1512x850",
-            "type": "image/jpeg",
-            "form_factor": "wide",
-            "label": "Wardwave Dashboard Overview"
         },
         {
-            "src": "/favicons/preview_mobile.jpg",
-            "sizes": "645x1398",
-            "type": "image/jpeg",
-            "form_factor": "narrow",
-            "label": "Wardwave Dashboard Overview"
+            "src": "/favicons/logo.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any"
         }
     ]
 }
