@@ -29,8 +29,8 @@ const initialState: IState = {
     isLoading: false,
     lastUpdateTimestamp: 0,
     remnawaveInfo: {
-        latestVersion: '2.2.3',
-        starsCount: 1869
+        latestVersion: '0.0.0',
+        starsCount: 0
     }
 }
 
@@ -48,7 +48,7 @@ export const useUpdatesStore = create<IActions & IState>()(
                             lastUpdateTimestamp &&
                             now - lastUpdateTimestamp < CACHE_TIME &&
                             remnawaveInfo.latestVersion &&
-                            remnawaveInfo.starsCount > 0
+                            remnawaveInfo.starsCount >= 0
                         ) {
                             return
                         }
@@ -57,19 +57,18 @@ export const useUpdatesStore = create<IActions & IState>()(
                             set({ isLoading: true })
 
                             const starsResponse = await axios.get<{
-                                totalStars: number
-                            }>('https://ungh.cc/stars/remnawave/*')
+                                stargazers_count: number
+                            }>('https://api.github.com/repos/shashachkaaa/WardwaveBackend')
 
-                            const versionResponse = await axios.get<{
-                                release: {
-                                    tag: string
-                                }
-                            }>('https://ungh.cc/repos/remnawave/panel/releases/latest')
+                            const versionResponse = await axios.get<{ tag_name?: string }>(
+                                'https://api.github.com/repos/shashachkaaa/WardwaveBackend/releases/latest',
+                                { validateStatus: (status) => status === 200 || status === 404 }
+                            )
 
                             set({
                                 remnawaveInfo: {
-                                    latestVersion: versionResponse.data.release.tag,
-                                    starsCount: starsResponse.data.totalStars
+                                    latestVersion: versionResponse.data.tag_name || '0.0.0',
+                                    starsCount: starsResponse.data.stargazers_count
                                 },
                                 lastUpdateTimestamp: now
                             })
@@ -91,7 +90,7 @@ export const useUpdatesStore = create<IActions & IState>()(
             { name: 'updatesStore', anonymousActionType: 'updatesStore' }
         ),
         {
-            name: 'updatesStore',
+            name: 'wardwaveUpdatesStore',
             storage: createJSONStorage(() => localStorage),
             version: 1,
             partialize: (state) => ({
