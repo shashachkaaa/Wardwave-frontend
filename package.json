@@ -1,7 +1,7 @@
 {
-  "name": "@remnawave/frontend",
+  "name": "@wardwave/frontend",
   "version": "3.4.11",
-  "private": false,
+  "private": true,
   "homepage": "https://github.com/shashachkaaa/Wardwave-frontend",
   "bugs": {
     "url": "https://github.com/shashachkaaa/Wardwave-frontend/issues"
