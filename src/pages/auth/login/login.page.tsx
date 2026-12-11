@@ -97,7 +97,7 @@ export const LoginPage = () => {
         }
 
         return [
-            { text: 'Remna', color: 'cyan' },
+            { text: 'Ward', color: 'cyan' },
             { text: 'wave', color: 'white' }
         ]
     }, [authStatus])
