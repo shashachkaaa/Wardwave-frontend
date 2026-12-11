@@ -1,9 +1,9 @@
 export const app = {
-    name: 'Remnawave',
-    githubRepo: 'https://github.com/remnawave/backend',
-    githubStars: 'https://github.com/remnawave/backend/stargazers',
-    githubIssues: 'https://github.com/remnawave/backend/issues',
-    githubOrg: 'https://github.com/remnawave',
+    name: 'Wardwave',
+    githubRepo: 'https://github.com/shashachkaaa/WardwaveBackend',
+    githubStars: 'https://github.com/shashachkaaa/WardwaveBackend/stargazers',
+    githubIssues: 'https://github.com/shashachkaaa/WardwaveBackend/issues',
+    githubOrg: 'https://github.com/shashachkaaa',
     githubDonation: 'https://github.com/remnawave/backend#donation',
     configEditor: {
         wasmUrl: '/assets/main.wasm',
