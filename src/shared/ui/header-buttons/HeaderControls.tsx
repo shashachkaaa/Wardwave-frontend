@@ -1,5 +1,6 @@
 import { BoxProps, Group } from '@mantine/core'
 
+import { DeckControl } from './DeckControl'
 import { GithubControl } from './GithubControl'
 import { LanguageControl } from './LanguageControl'
 import { LogoutControl } from './LogoutControl'
@@ -41,6 +42,7 @@ export function HeaderControls({
 }: HeaderControlsProps) {
     return (
         <Group gap="xs" {...others}>
+            {withLogout && <DeckControl />}
             {withTelegram && <TelegramControl link={telegramLink} />}
             {withPrime && <PrimeControl />}
             {withSupport && <SupportControl />}
