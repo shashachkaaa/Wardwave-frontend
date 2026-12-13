@@ -1,3 +1,4 @@
+import { trafficPages } from '@shared/constants/traffic-pages'
 import { SUBSCRIPTION_TEMPLATE_TYPE } from '@remnawave/backend-contract'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -56,6 +57,9 @@ export const useDesktopMenuSections = (): MenuItem[] => {
                         icon: PiUsers,
                         id: 'users'
                     },
+                    trafficPages.quota,
+                    trafficPages.ban,
+                    trafficPages.automation,
                     {
                         name: t('constants.internal-squads'),
                         href: ROUTES.DASHBOARD.MANAGEMENT.INTERNAL_SQUADS,
@@ -104,7 +108,9 @@ export const useDesktopMenuSections = (): MenuItem[] => {
                         href: ROUTES.DASHBOARD.MANAGEMENT.NODES_METRICS,
                         icon: PiChartLine,
                         id: 'nodes-metrics'
-                    }
+                    },
+                    trafficPages.speed,
+                    trafficPages.status
                 ]
             },
             {
@@ -196,6 +202,7 @@ export const useDesktopMenuSections = (): MenuItem[] => {
                         icon: TbRoute,
                         id: 'response-rules'
                     },
+                    trafficPages.subscription,
                     {
                         name: 'Subscription Page',
                         href: ROUTES.DASHBOARD.SUBPAGE_CONFIGS.ROOT,
@@ -215,6 +222,7 @@ export const useDesktopMenuSections = (): MenuItem[] => {
                         icon: TbDeviceAnalytics,
                         id: 'hwid-inspector'
                     },
+                    trafficPages.log,
                     {
                         name: t('constants.srh-inspector'),
                         href: ROUTES.DASHBOARD.TOOLS.SRH_INSPECTOR,

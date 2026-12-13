@@ -1,3 +1,5 @@
+import { TrafficPage } from '@pages/dashboard/traffic/traffic.page'
+import { trafficPages, TrafficSection } from '@shared/constants/traffic-pages'
 import { LoginPage } from '@pages/auth/login'
 import { Oauth2CallbackPage } from '@pages/auth/oauth2-callback/oauth2-callback.page'
 import { ConfigProfilesPageConnector } from '@pages/dashboard/config-profiles/connectors'
@@ -62,6 +64,13 @@ const router = createBrowserRouter(
                     <Route element={<HomePageConnector />} path={ROUTES.DASHBOARD.HOME} />
                     <Route element={<OpenEntityPage />} path={ROUTES.DASHBOARD.OPEN_ENTITY} />
 
+                    {(Object.keys(trafficPages) as TrafficSection[]).map((section) => (
+                        <Route
+                            key={section}
+                            path={trafficPages[section].href}
+                            element={<TrafficPage key={section} tab={section} />}
+                        />
+                    ))}
                     <Route path={ROUTES.DASHBOARD.MANAGEMENT.ROOT}>
                         <Route
                             element={<Navigate replace to={ROUTES.DASHBOARD.MANAGEMENT.USERS} />}

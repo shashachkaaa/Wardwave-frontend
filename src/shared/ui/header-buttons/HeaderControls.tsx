@@ -7,7 +7,6 @@ import { PrimeControl } from './PrimeControl'
 import { RecapControl } from './RecapControl'
 import { SupportControl } from './SupportControl'
 import { TelegramControl } from './TelegramControl'
-import { TrafficControl } from './TrafficControl'
 import { VersionControl } from './VersionControl'
 
 interface HeaderControlsProps extends BoxProps {
@@ -42,7 +41,6 @@ export function HeaderControls({
 }: HeaderControlsProps) {
     return (
         <Group gap="xs" {...others}>
-            {withLogout && <TrafficControl />}
             {withTelegram && <TelegramControl link={telegramLink} />}
             {withPrime && <PrimeControl />}
             {withSupport && <SupportControl />}
