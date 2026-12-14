@@ -13,7 +13,7 @@ export function TagInputPill(props: IProps) {
             leftSection={
                 onRemove ? (
                     <CloseButton
-                        c="cyan"
+                        c="wardwave"
                         onMouseDown={(event) => {
                             event.preventDefault()
                             event.stopPropagation()

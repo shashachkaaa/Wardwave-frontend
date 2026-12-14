@@ -87,7 +87,7 @@ export function MobileWarningOverlay() {
                         </Group>
                     </Stack>
 
-                    <Divider color="cyan.4" mb={0} opacity={0.3} pb={0} variant="dashed" w="100%" />
+                    <Divider color="wardwave.4" mb={0} opacity={0.3} pb={0} variant="dashed" w="100%" />
 
                     <Stack gap="sm" w="100%">
                         <Group gap="md" justify="center">

@@ -83,7 +83,7 @@ export const UserHwidDeviceItem = (props: IProps) => {
 
                         {device.requestIp && (
                             <ActionIcon
-                                color="cyan"
+                                color="wardwave"
                                 component="a"
                                 href={`https://ipinfo.io/${device.requestIp}`}
                                 rel="noopener noreferrer"

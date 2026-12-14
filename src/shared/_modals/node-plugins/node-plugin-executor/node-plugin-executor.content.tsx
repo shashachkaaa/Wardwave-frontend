@@ -279,7 +279,7 @@ export const NodePluginExecutorContent = (props: IProps) => {
                     <SectionCard.Section>
                         <Group align="flex-start" justify="space-between">
                             <BaseOverlayHeader
-                                iconColor={isBlock ? 'cyan' : 'teal'}
+                                iconColor={isBlock ? 'wardwave' : 'teal'}
                                 IconComponent={isBlock ? TbLock : TbLockOpen}
                                 iconVariant="soft"
                                 subtitle={
@@ -387,10 +387,10 @@ export const NodePluginExecutorContent = (props: IProps) => {
                                             radius="md"
                                             style={{
                                                 border: isSelected
-                                                    ? '1px solid var(--mantine-color-cyan-6)'
+                                                    ? '1px solid var(--mantine-color-wardwave-6)'
                                                     : '1px solid rgba(255,255,255,0.06)',
                                                 background: isSelected
-                                                    ? 'var(--mantine-color-cyan-light)'
+                                                    ? 'var(--mantine-color-wardwave-light)'
                                                     : 'transparent',
                                                 transition: 'all 0.15s ease'
                                             }}
@@ -398,7 +398,7 @@ export const NodePluginExecutorContent = (props: IProps) => {
                                             <Group gap="sm" wrap="nowrap">
                                                 <Checkbox.Indicator size="sm" />
                                                 <ThemeIcon
-                                                    color={isSelected ? 'cyan' : 'gray'}
+                                                    color={isSelected ? 'wardwave' : 'gray'}
                                                     radius="md"
                                                     size="md"
                                                     variant="light"
@@ -460,7 +460,7 @@ export const NodePluginExecutorContent = (props: IProps) => {
                         )}
 
                         <Button
-                            color="cyan"
+                            color="wardwave"
                             disabled={selectedNodeUuids.size === 0}
                             loading={isPending}
                             onClick={handleSubmit}

@@ -54,7 +54,7 @@ export const InternalSquadCheckboxCard = memo((props: IProps) => {
                     </Badge>
                     {!hideEditButton && (
                         <ActionIcon
-                            color="cyan"
+                            color="wardwave"
                             component="a"
                             onClick={(e) => {
                                 e.preventDefault()

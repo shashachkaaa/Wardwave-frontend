@@ -112,7 +112,7 @@
 }
 
 .endpointRow[data-checked] {
-    background-color: var(--mantine-color-cyan-light);
+    background-color: var(--mantine-color-wardwave-light);
 }
 
 .methodBadge {

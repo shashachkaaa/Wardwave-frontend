@@ -14,7 +14,7 @@ const GetNodeLinkedHostsFeatureComponent = (props: IProps) => {
     return (
         <Tooltip label={t('get-node-linked-hosts.feature.linked-hosts')}>
             <ActionIcon
-                color="cyan"
+                color="wardwave"
                 onClick={() => {
                     showModal('nodes_linkedHostsDrawer', {
                         nodeUuid

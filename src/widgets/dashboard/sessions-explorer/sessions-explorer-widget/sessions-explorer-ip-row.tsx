@@ -33,7 +33,7 @@ export const SessionsExplorerIpRow = memo(({ ip, isMatch }: IProps) => {
             <Box className={clsx(styles.ipRow, isMatch && styles.ipHighlight)}>
                 <Group align="center" gap="xs" wrap="nowrap">
                     <ActionIcon
-                        color="cyan"
+                        color="wardwave"
                         component="a"
                         href={`https://ipinfo.io/${ip.ip}`}
                         rel="noopener noreferrer"

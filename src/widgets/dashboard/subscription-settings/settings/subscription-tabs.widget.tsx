@@ -30,7 +30,7 @@ export const SubscriptionSettingsTabsWidget = ({ subscriptionSettings }: Subscri
 
     return (
         <Tabs
-            color="cyan"
+            color="wardwave"
             defaultValue={TABS.general}
             keepMountedMode="display-none"
             onChange={(value) => {

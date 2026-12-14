@@ -2,7 +2,7 @@
     position: relative;
     display: flex;
     gap: 6px;
-    background: #1b1f26;
+    background: #202028;
     transition:
         border-color 150ms ease,
         background-color 150ms ease;
@@ -48,7 +48,7 @@
 }
 
 .card[data-clickable]:focus-visible {
-    outline: 2px solid var(--mantine-color-cyan-outline);
+    outline: 2px solid var(--mantine-color-wardwave-outline);
     outline-offset: -2px;
 }
 
@@ -63,7 +63,7 @@
     left: 0;
     width: 2px;
     border-radius: 0 2px 2px 0;
-    background: var(--mantine-color-cyan-5);
+    background: var(--mantine-color-wardwave-5);
 }
 
 .railInactive {

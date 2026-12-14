@@ -440,7 +440,7 @@ export const AuthentificationSettingsCardWidget = (props: IProps) => {
                             <Center>
                                 <Accordion.Control
                                     icon={
-                                        <ThemeIcon color="cyan" size="lg" variant="light">
+                                        <ThemeIcon color="wardwave" size="lg" variant="light">
                                             <TbFingerprint size={24} />
                                         </ThemeIcon>
                                     }

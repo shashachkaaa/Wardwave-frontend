@@ -51,11 +51,11 @@
         z-index: 1;
         background-color: transparent;
         border: 1px solid transparent;
-        outline: 2px solid var(--mantine-color-cyan-filled);
+        outline: 2px solid var(--mantine-color-wardwave-filled);
         outline-offset: -2px;
 
         @mixin hover {
-            background-color: var(--mantine-color-cyan-outline-hover);
+            background-color: var(--mantine-color-wardwave-outline-hover);
         }
     }
 }

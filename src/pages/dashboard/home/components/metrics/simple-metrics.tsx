@@ -34,14 +34,14 @@ export const getSimpleMetrics = (
             IconComponent: PiMemoryLight,
             title: t('simple-metrics.ram-usage'),
             iconVariant: 'soft',
-            iconColor: 'cyan'
+            iconColor: 'wardwave'
         },
         {
             value: totalRamGB,
             IconComponent: PiMemoryFill,
             title: 'Total RAM',
             iconVariant: 'soft',
-            iconColor: 'cyan'
+            iconColor: 'wardwave'
         }
     ]
 }

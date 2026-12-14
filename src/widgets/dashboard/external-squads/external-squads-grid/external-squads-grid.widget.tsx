@@ -180,7 +180,7 @@ export function ExternalSquadsGridWidget(props: IProps) {
                 variant: 'subtle'
             },
             confirmProps: {
-                color: 'cyan',
+                color: 'wardwave',
                 variant: 'soft'
             },
             onConfirm: async () => {

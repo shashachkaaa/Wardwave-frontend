@@ -134,6 +134,7 @@ export const RegisterFormFeature = () => {
                             leftSection={<PiShuffleDuotone size="16px" />}
                             onClick={handleGeneratePassword}
                             size="md"
+                            variant="light"
                         >
                             {t('register-form.feature.generate')}
                         </Button>
@@ -146,7 +147,7 @@ export const RegisterFormFeature = () => {
                         mt="xl"
                         size="md"
                         type="submit"
-                        variant="default"
+                        variant="filled"
                     >
                         {t('register-form.feature.sign-up')}
                     </Button>

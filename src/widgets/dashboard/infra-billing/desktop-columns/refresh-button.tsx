@@ -14,7 +14,7 @@ export function RefreshButton(props: RefreshButtonProps) {
     return (
         <Tooltip label={t('common.action.refresh')} withArrow>
             <ActionIcon
-                color="cyan"
+                color="wardwave"
                 loading={loading}
                 onClick={onClick}
                 size="input-xs"

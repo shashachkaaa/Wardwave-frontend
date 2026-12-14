@@ -45,7 +45,7 @@ export function ShowConfigProfilesWithInboundsFeature(props: IProps) {
                     <Stack gap="sm">
                         <Group gap="sm" justify="space-between" wrap="nowrap">
                             <Group gap="sm" style={{ flex: 1, minWidth: 0 }} wrap="nowrap">
-                                <ThemeIcon color="cyan" size="lg" variant="soft">
+                                <ThemeIcon color="wardwave" size="lg" variant="soft">
                                     <XrayLogo size={20} />
                                 </ThemeIcon>
                                 <Text ff="monospace" fw={600} size="sm" truncate>
@@ -55,7 +55,7 @@ export function ShowConfigProfilesWithInboundsFeature(props: IProps) {
 
                             <Group gap="xs" style={{ flexShrink: 0 }} wrap="nowrap">
                                 <Badge
-                                    color="cyan"
+                                    color="wardwave"
                                     leftSection={<TbTag size={12} />}
                                     size="lg"
                                     variant="light"
@@ -123,7 +123,7 @@ export function ShowConfigProfilesWithInboundsFeature(props: IProps) {
 
                     <SectionCard.Section>
                         <Button
-                            color="cyan"
+                            color="wardwave"
                             fullWidth
                             leftSection={<TbFilePlus size={16} />}
                             onClick={() =>

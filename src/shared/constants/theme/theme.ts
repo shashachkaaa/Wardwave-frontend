@@ -27,17 +27,29 @@ export const theme = createTheme({
     white: '#ffffff',
     black: '#24292f',
     colors: {
+        wardwave: [
+            '#F5F3FF',
+            '#EDE9FE',
+            '#DDD6FE',
+            '#C4B5FD',
+            '#B49AFC',
+            '#A78BFA',
+            '#8B5CF6',
+            '#7C3AED',
+            '#6D28D9',
+            '#5B21B6'
+        ],
         dark: [
-            '#c9d1d9',
-            '#b1bac4',
-            '#8b949e',
-            '#6e7681',
-            '#484f58',
-            '#30363d',
-            '#21262d',
-            '#161b22',
-            '#0d1117',
-            '#010409'
+            '#E0DFE7',
+            '#C1C0CC',
+            '#9E9DAF',
+            '#787789',
+            '#504F60',
+            '#373641',
+            '#272730',
+            '#18181F',
+            '#111116',
+            '#0B0B0F'
         ],
         'shaded-gray': [
             '#f5f5f5',
@@ -52,8 +64,8 @@ export const theme = createTheme({
             '#383838'
         ]
     },
-    primaryShade: 8,
-    primaryColor: 'cyan',
+    primaryShade: 7,
+    primaryColor: 'wardwave',
     autoContrast: true,
     luminanceThreshold: 0.3,
     headings: {

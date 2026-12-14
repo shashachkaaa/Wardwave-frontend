@@ -38,7 +38,7 @@ export const SidebarLogoShared = () => {
 
     return (
         <Logo
-            c="cyan"
+            c="wardwave.6"
             className={classes.fadeIn}
             onClick={handleClick}
             style={{ cursor: 'pointer' }}

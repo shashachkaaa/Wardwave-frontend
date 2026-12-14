@@ -154,7 +154,7 @@ export const MultiSelectNodesFeature = (props: IProps) => {
                                 </ActionIcon.Group>
 
                                 <Button
-                                    color="cyan"
+                                    color="wardwave"
                                     fullWidth
                                     leftSection={<TbChartArcs size={18} />}
                                     onClick={() => {
@@ -169,7 +169,7 @@ export const MultiSelectNodesFeature = (props: IProps) => {
                                 </Button>
 
                                 <Button
-                                    color="cyan"
+                                    color="wardwave"
                                     fullWidth
                                     leftSection={<TbCategoryPlus size={18} />}
                                     onClick={() =>
@@ -199,7 +199,7 @@ export const MultiSelectNodesFeature = (props: IProps) => {
                                 </Button>
 
                                 <Button
-                                    color="cyan"
+                                    color="wardwave"
                                     fullWidth
                                     leftSection={<XrayLogo size={18} />}
                                     onClick={() =>
@@ -224,7 +224,7 @@ export const MultiSelectNodesFeature = (props: IProps) => {
                                 </Button>
 
                                 <Button
-                                    color="cyan"
+                                    color="wardwave"
                                     fullWidth
                                     leftSection={<TbDots size={18} />}
                                     onClick={() =>

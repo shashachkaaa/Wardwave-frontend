@@ -3,13 +3,13 @@
     "short_name": "Wardwave",
     "start_url": "/",
     "display": "standalone",
-    "background_color": "#161B23",
+    "background_color": "#18181F",
     "lang": "en",
     "id": "/",
     "orientation": "any",
     "scope": "/",
     "description": "Wardwave Dashboard",
-    "theme_color": "#161B23",
+    "theme_color": "#18181F",
     "icons": [
         {
             "src": "/favicons/favicon-64x64.png",

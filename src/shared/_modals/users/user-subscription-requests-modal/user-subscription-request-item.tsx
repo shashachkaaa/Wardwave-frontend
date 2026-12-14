@@ -20,7 +20,7 @@ export const UserSubscriptionRequestItem = (props: IProps) => {
         <SettingsCardShared.Container>
             <Group align="center" gap="xs" justify="space-between" wrap="nowrap">
                 <Group align="center" gap="xs" wrap="nowrap">
-                    <ThemeIcon color="cyan" size="lg" variant="soft">
+                    <ThemeIcon color="wardwave" size="lg" variant="soft">
                         <TbViewfinder size="20" />
                     </ThemeIcon>
                     <Text fw={600} size="md">
@@ -42,7 +42,7 @@ export const UserSubscriptionRequestItem = (props: IProps) => {
 
                         {request.requestIp && (
                             <ActionIcon
-                                color="cyan"
+                                color="wardwave"
                                 component="a"
                                 href={`https://ipinfo.io/${request.requestIp}`}
                                 rel="noopener noreferrer"

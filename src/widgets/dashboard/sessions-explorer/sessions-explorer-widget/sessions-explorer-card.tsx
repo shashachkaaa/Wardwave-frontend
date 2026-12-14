@@ -85,7 +85,7 @@ export const SessionsExplorerCard = memo(
                             icon={
                                 <Tooltip label={t('node-active-session.item.widget.view-user')}>
                                     <ActionIcon
-                                        color="cyan"
+                                        color="wardwave"
                                         onClick={handleViewUser}
                                         size="lg"
                                         variant="soft"

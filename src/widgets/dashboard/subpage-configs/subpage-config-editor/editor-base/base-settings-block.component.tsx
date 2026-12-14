@@ -66,7 +66,7 @@ export function BaseSettingsBlockComponent({ form }: IProps) {
                     >
                         <Group justify="space-between" wrap="nowrap">
                             <Group gap="sm" wrap="nowrap">
-                                <ThemeIcon color="cyan" size="lg" variant="soft">
+                                <ThemeIcon color="wardwave" size="lg" variant="soft">
                                     <TbKey size={20} />
                                 </ThemeIcon>
                                 <Stack gap={2}>
@@ -96,7 +96,7 @@ export function BaseSettingsBlockComponent({ form }: IProps) {
                                     </Text>
                                 </Stack>
                             </Group>
-                            <Checkbox.Indicator color="cyan.8" size="md" />
+                            <Checkbox.Indicator color="wardwave.7" size="md" />
                         </Group>
                     </Checkbox.Card>
 
@@ -110,7 +110,7 @@ export function BaseSettingsBlockComponent({ form }: IProps) {
                     >
                         <Group justify="space-between" wrap="nowrap">
                             <Group gap="sm" wrap="nowrap">
-                                <ThemeIcon color="cyan" size="lg" variant="soft">
+                                <ThemeIcon color="wardwave" size="lg" variant="soft">
                                     <TbLink size={20} />
                                 </ThemeIcon>
                                 <Stack gap={2}>
@@ -128,7 +128,7 @@ export function BaseSettingsBlockComponent({ form }: IProps) {
                                     </Text>
                                 </Stack>
                             </Group>
-                            <Checkbox.Indicator color="cyan.8" size="md" />
+                            <Checkbox.Indicator color="wardwave.7" size="md" />
                         </Group>
                     </Checkbox.Card>
                 </SimpleGrid>

@@ -283,7 +283,7 @@ const SshTerminalWindow = (props: IWindowProps) => {
                         {vaultStatus === 'unlocked' && (
                             <Tooltip label={t('node-ssh.connections-title')} withArrow>
                                 <ActionIcon
-                                    color={isPickingConnection ? 'cyan' : 'gray'}
+                                    color={isPickingConnection ? 'wardwave' : 'gray'}
                                     onClick={() => void openSavedConnections()}
                                     size="sm"
                                     variant="subtle"
@@ -294,7 +294,7 @@ const SshTerminalWindow = (props: IWindowProps) => {
                         )}
                         <Tooltip label={t('node-ssh.vault-manage')} withArrow>
                             <ActionIcon
-                                color={isManagingVault ? 'cyan' : 'gray'}
+                                color={isManagingVault ? 'wardwave' : 'gray'}
                                 onClick={() => {
                                     closeOverlays()
                                     setIsManagingVault((value) => !value)

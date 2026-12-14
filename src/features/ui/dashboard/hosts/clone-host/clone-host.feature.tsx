@@ -57,14 +57,14 @@ export function CloneHostFeature(props: IProps) {
             cancelProps: {
                 variant: 'subtle'
             },
-            confirmProps: { color: 'cyan', variant: 'soft' },
+            confirmProps: { color: 'wardwave', variant: 'soft' },
             onConfirm: () => void handleCloneHost()
         })
 
     return (
         <Tooltip label={t('common.action.clone')}>
             <ActionIcon
-                color="cyan"
+                color="wardwave"
                 disabled={!host}
                 loading={isCloneHostPending}
                 onClick={openModal}

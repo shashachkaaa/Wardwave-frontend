@@ -134,7 +134,7 @@ export function DesktopColumnsInfraBillingWidget() {
 
     const nodesActions = selectMode ? (
         <>
-            <Badge color="cyan" radius="sm" size="lg" variant="light">
+            <Badge color="wardwave" radius="sm" size="lg" variant="light">
                 {selectedUuids.size}
             </Badge>
 

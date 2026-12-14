@@ -51,7 +51,7 @@ export const NodeActiveSessionItem = (props: IProps) => {
                         icon={
                             <Tooltip label={t('node-active-session.item.widget.view-user')}>
                                 <ActionIcon
-                                    color="cyan"
+                                    color="wardwave"
                                     onClick={handleViewUser}
                                     size="lg"
                                     variant="soft"
@@ -80,7 +80,7 @@ export const NodeActiveSessionItem = (props: IProps) => {
                 user.ips.map((item) => (
                     <Group align="center" gap="xs" key={item.ip} wrap="nowrap">
                         <ActionIcon
-                            color="cyan"
+                            color="wardwave"
                             component="a"
                             href={`https://ipinfo.io/${item.ip}`}
                             rel="noopener noreferrer"

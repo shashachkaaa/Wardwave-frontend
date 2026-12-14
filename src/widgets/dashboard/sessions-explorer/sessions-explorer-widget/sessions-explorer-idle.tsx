@@ -46,7 +46,7 @@ export function SessionsExplorerIdle({ onlineNodesCount, onStart }: IProps) {
                         </Text>
                     </Group>
                     <CodeHighlight
-                        background="rgba(22, 27, 35)"
+                        background="rgba(24, 24, 31)"
                         code={DOCKER_SNIPPET}
                         language="yaml"
                         radius="md"
@@ -58,7 +58,7 @@ export function SessionsExplorerIdle({ onlineNodesCount, onStart }: IProps) {
                 </Stack>
 
                 <Group gap="sm" wrap="nowrap">
-                    <ThemeIcon color="cyan" size="md" variant="soft">
+                    <ThemeIcon color="wardwave" size="md" variant="soft">
                         <TbClock size={16} />
                     </ThemeIcon>
                     <Text c="dimmed" size="sm">

@@ -26,7 +26,7 @@ export function EntityCardMenuAction({ children }: MenuActionProps) {
             <Menu.Target>
                 <ActionIcon
                     className={classes.menuControl}
-                    color={opened ? 'cyan' : 'gray'}
+                    color={opened ? 'wardwave' : 'gray'}
                     onClick={(event) => event.stopPropagation()}
                     size="30"
                     variant={opened ? 'light' : 'subtle'}

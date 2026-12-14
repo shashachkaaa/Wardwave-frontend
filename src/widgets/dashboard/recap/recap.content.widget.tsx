@@ -100,7 +100,7 @@ export function RecapContent() {
     if (isLoading || !recap) {
         return (
             <Center h={600}>
-                <Loader color="cyan" size="sm" />
+                <Loader color="wardwave" size="sm" />
             </Center>
         )
     }

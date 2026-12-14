@@ -54,7 +54,7 @@ export const getBandwidthMetrics = (
         {
             IconComponent: PiCalendarStarDuotone,
             iconVariant: 'soft',
-            iconColor: 'cyan',
+            iconColor: 'wardwave',
             difference: bandwidthStats.bandwidthCurrentYear.difference,
             period: t('bandwidth-metrics.from-last-year'),
             title: t('bandwidth-metrics.current-year'),

@@ -82,7 +82,7 @@ export const NodeUsersSparklineCardWidget = (props: IProps) => {
                             trendColors={{
                                 negative: 'red.6',
                                 neutral: 'gray.5',
-                                positive: 'teal.6'
+                                positive: 'wardwave.6'
                             }}
                             w="100%"
                         />

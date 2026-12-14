@@ -30,7 +30,7 @@ export const BaseOverlayHeader = (props: IProps) => {
         countryCode,
         iconSize = 20,
         iconVariant,
-        iconColor = 'cyan',
+        iconColor = 'wardwave',
         openEntity,
         subtitle,
         title,

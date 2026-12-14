@@ -15,7 +15,7 @@ export function LoadingScreen({
                 {text && <Text size="lg">{text}</Text>}
                 <Progress
                     animated
-                    color="cyan"
+                    color="wardwave"
                     maw="32rem"
                     radius="xs"
                     striped

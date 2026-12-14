@@ -44,7 +44,7 @@ export function BuildInfoModal({ remnawaveMetadata, isNewVersionAvailable }: Bui
                     <Group align="center" gap="md" wrap="wrap">
                         <Group gap="sm" wrap="nowrap">
                             <Box className={classes.updateIconBox}>
-                                <Logo color="var(--mantine-color-teal-4)" size={24} />
+                                <Logo color="var(--mantine-color-wardwave-6)" size={24} />
                             </Box>
                             <Stack className={classes.updateTextWrapper} gap={4}>
                                 <Text c="teal.4" fw={600} size="sm">
@@ -78,7 +78,7 @@ export function BuildInfoModal({ remnawaveMetadata, isNewVersionAvailable }: Bui
                     <Group justify="space-between">
                         <Group gap="sm">
                             <Badge
-                                color="cyan"
+                                color="wardwave"
                                 leftSection={<Logo size={16} />}
                                 size="lg"
                                 variant="light"
@@ -184,14 +184,14 @@ export function BuildInfoModal({ remnawaveMetadata, isNewVersionAvailable }: Bui
                     <Stack gap="sm">
                         <Group gap="xs" justify="space-between">
                             <Group gap="xs">
-                                <TbWorld color="var(--mantine-color-cyan-5)" size={16} />
-                                <Text c="cyan.5" fw={600} size="sm">
+                                <TbWorld color="var(--mantine-color-wardwave-5)" size={16} />
+                                <Text c="wardwave.5" fw={600} size="sm">
                                     Frontend
                                 </Text>
                             </Group>
                             <Tooltip label="View on GitHub">
                                 <ActionIcon
-                                    color="cyan"
+                                    color="wardwave"
                                     component="a"
                                     href={remnawaveMetadata.git.frontend.commitUrl}
                                     size="sm"
@@ -213,7 +213,7 @@ export function BuildInfoModal({ remnawaveMetadata, isNewVersionAvailable }: Bui
 
             <Group gap="sm" grow>
                 <Button
-                    color="cyan"
+                    color="wardwave"
                     component="a"
                     href="https://t.me/remnawave"
                     leftSection={<TbBrandTelegram size={16} />}

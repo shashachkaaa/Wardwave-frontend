@@ -39,11 +39,11 @@
 .navItemActive:hover,
 .navItemActive:focus-visible,
 .navItemActive[data-expanded] {
-    color: var(--mantine-color-cyan-4);
+    color: var(--mantine-color-wardwave-4);
 }
 
 .navItemActive {
-    color: var(--mantine-color-cyan-4);
+    color: var(--mantine-color-wardwave-4);
     text-shadow:
         0.25px 0 currentColor,
         -0.25px 0 currentColor;
@@ -54,9 +54,10 @@
     position: absolute;
     inset-inline: 8px;
     bottom: 0;
+    box-shadow: 0 0 10px rgba(139, 92, 246, 0.45);
     height: 2px;
     border-radius: 2px 2px 0 0;
-    background: var(--mantine-color-cyan-4);
+    background: var(--mantine-color-wardwave-4);
 }
 
 /* guarantees consistent icon size for react-icons AND custom logo components */
@@ -78,5 +79,5 @@
 
 /* active dropdown item: tint only the icon, no competing background */
 .menuItemActive .icon {
-    color: var(--mantine-color-cyan-4);
+    color: var(--mantine-color-wardwave-4);
 }

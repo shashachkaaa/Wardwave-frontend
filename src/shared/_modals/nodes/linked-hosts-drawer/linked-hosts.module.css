@@ -18,7 +18,7 @@
 }
 
 .item:hover {
-    border-color: var(--mantine-color-cyan-filled);
+    border-color: var(--mantine-color-wardwave-filled);
 }
 
 .label {

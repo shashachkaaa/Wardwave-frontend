@@ -25,7 +25,7 @@ interface IExperimentalFeatureItem {
 
 const getExperimentalFeatures = (t: TFunction): IExperimentalFeatureItem[] => [
     {
-        color: 'cyan',
+        color: 'wardwave',
         desktopOnly: true,
         feature: 'legacyLayoutStyle',
         IconComponent: TbLayoutSidebar,
@@ -38,7 +38,7 @@ const getExperimentalFeatures = (t: TFunction): IExperimentalFeatureItem[] => [
         label: t('node-integrations.modal.title')
     },
     {
-        color: 'cyan',
+        color: 'wardwave',
         desktopOnly: true,
         feature: 'sshTerminal',
         IconComponent: TbTerminal2,

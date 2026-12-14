@@ -158,7 +158,7 @@ export const ExternalSquadsDrawer = NiceModal.create((props: IProps) => {
                 </Card>
 
                 <Tabs
-                    color="cyan"
+                    color="wardwave"
                     defaultValue={TAB_TYPE.templates}
                     keepMountedMode="display-none"
                     onChange={(value) => {

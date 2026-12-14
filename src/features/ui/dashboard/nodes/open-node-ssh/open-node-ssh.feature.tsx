@@ -27,7 +27,7 @@ const OpenNodeSshFeatureComponent = (props: IProps) => {
     return (
         <Tooltip label={t('node-ssh.title')}>
             <ActionIcon
-                color="cyan"
+                color="wardwave"
                 onClick={() => {
                     showModal('nodes_nodeSshTerminal', { node })
                 }}

@@ -231,7 +231,7 @@ export const BulkManyUsersActionsModal = NiceModal.create((props: IProps) => {
                     <Stack gap="md">
                         <Group gap="md" justify="space-between" wrap="nowrap">
                             <Group gap="md" wrap="nowrap">
-                                <ThemeIcon color="cyan" radius="md" size="xl" variant="soft">
+                                <ThemeIcon color="wardwave" radius="md" size="xl" variant="soft">
                                     <TbCirclesRelation size={20} />
                                 </ThemeIcon>
                                 <Stack gap={2}>
@@ -261,7 +261,7 @@ export const BulkManyUsersActionsModal = NiceModal.create((props: IProps) => {
 
                     <Group justify="flex-end">
                         <Button
-                            color="cyan"
+                            color="wardwave"
                             loading={isSetActiveInternalSquadsPending}
                             onClick={() => {
                                 setActiveInternalSquads({

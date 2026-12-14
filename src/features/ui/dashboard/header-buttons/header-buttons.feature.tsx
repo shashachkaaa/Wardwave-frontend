@@ -38,7 +38,7 @@ export const HeaderButtons = () => {
                 <PiArrowsClockwise size="24px" />
             </ActionIcon>
 
-            <ActionIcon color="cyan" onClick={handleLogout} size="xl">
+            <ActionIcon color="wardwave" onClick={handleLogout} size="xl">
                 <PiSignOutDuotone size="24px" />
             </ActionIcon>
         </Group>

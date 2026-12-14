@@ -164,7 +164,7 @@ export function MobileNodesListWidget(props: IProps) {
                                 <SectionCard.Root
                                     style={
                                         selectMode && isSelected
-                                            ? { borderColor: 'var(--mantine-color-cyan-filled)' }
+                                            ? { borderColor: 'var(--mantine-color-wardwave-filled)' }
                                             : undefined
                                     }
                                 >
@@ -174,7 +174,7 @@ export function MobileNodesListWidget(props: IProps) {
                                                 {selectMode && (
                                                     <Checkbox
                                                         checked={isSelected}
-                                                        color="cyan"
+                                                        color="wardwave"
                                                         readOnly
                                                     />
                                                 )}

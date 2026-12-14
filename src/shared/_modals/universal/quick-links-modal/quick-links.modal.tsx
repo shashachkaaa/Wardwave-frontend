@@ -284,7 +284,7 @@ export const QuickLinksModalShared = NiceModal.create((props: IProps) => {
 
                                                     return (
                                                         <ActionIcon
-                                                            color={isPicked ? 'cyan' : 'gray'}
+                                                            color={isPicked ? 'wardwave' : 'gray'}
                                                             key={name}
                                                             onClick={() => setExternalIcon(name)}
                                                             size="lg"

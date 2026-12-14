@@ -187,7 +187,7 @@ export function SvgLibraryModal(props: IProps) {
                                             <div className={styles.svgPreviewBox}>
                                                 {isSvg(svg) ? (
                                                     <ThemeIcon
-                                                        color="cyan"
+                                                        color="wardwave"
                                                         radius="xl"
                                                         size={44}
                                                         style={{
@@ -299,7 +299,7 @@ export function SvgLibraryModal(props: IProps) {
                                     <div className={styles.svgPreviewBox}>
                                         {isSvg(newSvg) ? (
                                             <ThemeIcon
-                                                color="cyan"
+                                                color="wardwave"
                                                 radius="xl"
                                                 size={44}
                                                 style={{

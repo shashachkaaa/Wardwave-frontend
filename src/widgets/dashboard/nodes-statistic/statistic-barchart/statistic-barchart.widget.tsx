@@ -77,7 +77,7 @@ export const NodesStatisticBarchartWidget = (props: IProps) => {
             size: '600px',
             title: (
                 <BaseOverlayHeader
-                    iconColor="teal"
+                    iconColor="wardwave"
                     IconComponent={TbChartBar}
                     iconVariant="soft"
                     subtitle={t('statistic-nodes.component.total-traffic-placeholder', {

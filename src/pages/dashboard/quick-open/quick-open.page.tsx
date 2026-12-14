@@ -59,7 +59,7 @@ export function QuickOpenPage() {
                         <Card className={classes.card} key={entity} padding="md" withBorder>
                             <Stack gap="sm">
                                 <Group gap="sm" wrap="nowrap">
-                                    <ThemeIcon color="cyan" size="lg" variant="soft">
+                                    <ThemeIcon color="wardwave" size="lg" variant="soft">
                                         <target.Icon size={20} />
                                     </ThemeIcon>
 

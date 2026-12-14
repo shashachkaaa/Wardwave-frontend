@@ -150,7 +150,7 @@ export const MultiSelectHostsFeature = (props: IProps) => {
                 cancel: t('common.action.cancel')
             },
             confirmProps: {
-                color: 'cyan',
+                color: 'wardwave',
                 variant: 'soft'
             },
             onConfirm: async () => {
@@ -299,7 +299,7 @@ export const MultiSelectHostsFeature = (props: IProps) => {
                                 </Group>
                                 <Stack>
                                     <Button
-                                        color="cyan"
+                                        color="wardwave"
                                         fullWidth
                                         leftSection={<TbCategoryPlus size={18} />}
                                         onClick={() =>

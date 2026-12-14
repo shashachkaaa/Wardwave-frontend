@@ -15,7 +15,7 @@ export const SidebarTitleShared = () => {
         }
 
         return [
-            { text: 'Remna', color: 'cyan' },
+            { text: 'Ward', color: 'wardwave.5' },
             { text: 'wave', color: 'white' }
         ]
     }, [authStatus])

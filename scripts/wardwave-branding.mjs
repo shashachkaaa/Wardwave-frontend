@@ -30,7 +30,7 @@ for (const n of [16,32,48,64,128,180,192,512]) {
             if(points.slice(1).some((b,i)=>distance(px,py,points[i],b)<=1)) coverage++
         }
         const offset=y*(1+n*3)+1+x*3
-        ;[21,26,35].forEach((v,i)=>{data[offset+i]=Math.round(v+([60,201,219][i]-v)*coverage/9)})
+        ;[24,24,31].forEach((v,i)=>{data[offset+i]=Math.round(v+([139,92,246][i]-v)*coverage/9)})
     }
     const header=Buffer.alloc(13)
     header.writeUInt32BE(n,0); header.writeUInt32BE(n,4); header[8]=8; header[9]=2

@@ -92,7 +92,7 @@ export function MobileInfraBillingWidget() {
             <MobileStatsWidget />
 
             <Tabs
-                color="cyan"
+                color="wardwave"
                 keepMountedMode="display-none"
                 onChange={(value) => {
                     if (value) {
@@ -183,7 +183,7 @@ export function MobileInfraBillingWidget() {
                 }}
             >
                 <ActionIcon
-                    color="cyan"
+                    color="wardwave"
                     loading={
                         isInfraProvidersRefetching ||
                         isInfraBillingNodesRefetching ||

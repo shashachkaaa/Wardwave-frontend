@@ -84,7 +84,7 @@ export const UserTorrentBlockerReportItem = (props: IProps) => {
                         </Box>
 
                         <ActionIcon
-                            color="cyan"
+                            color="wardwave"
                             component="a"
                             href={`https://ipinfo.io/${report.report.actionReport.ip}`}
                             rel="noopener noreferrer"

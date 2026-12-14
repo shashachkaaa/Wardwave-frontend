@@ -22,7 +22,7 @@ export const NodePluginExecutorDrawer = NiceModal.create(() => {
             size="800px"
             title={
                 <BaseOverlayHeader
-                    iconColor="cyan"
+                    iconColor="wardwave"
                     IconComponent={TbTerminal}
                     iconVariant="soft"
                     title="Executor"

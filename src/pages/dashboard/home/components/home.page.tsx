@@ -210,7 +210,7 @@ export const HomePage = (props: IProps) => {
                                     modals.open({
                                         title: (
                                             <BaseOverlayHeader
-                                                iconColor="cyan"
+                                                iconColor="wardwave"
                                                 IconComponent={TbInfoCircle}
                                                 iconSize={20}
                                                 iconVariant="soft"

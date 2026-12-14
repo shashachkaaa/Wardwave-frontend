@@ -77,7 +77,7 @@ export const UserSubscriptionRequestsTable = (props: IProps) => {
             (record) =>
                 record.requestIp ? (
                     <Anchor
-                        c="cyan"
+                        c="wardwave"
                         ff="monospace"
                         href={`https://ipinfo.io/${record.requestIp}`}
                         rel="noopener noreferrer"

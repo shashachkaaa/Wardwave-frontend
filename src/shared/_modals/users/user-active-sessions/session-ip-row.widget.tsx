@@ -34,7 +34,7 @@ export const SessionIpRowWidget = ({ ip, onDrop }: IProps) => {
     return (
         <Group align="center" gap="xs" wrap="nowrap">
             <ActionIcon
-                color="cyan"
+                color="wardwave"
                 component="a"
                 href={`https://ipinfo.io/${ip.ip}`}
                 rel="noopener noreferrer"

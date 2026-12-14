@@ -27,7 +27,7 @@ const getAuthMethods = (authStatus: GetStatusCommand.Response['response'] | unde
 
 const BrandLogo = ({ logoUrl }: { logoUrl?: null | string }) => {
     if (!logoUrl) {
-        return <Logo c="cyan" w="3rem" />
+        return <Logo c="wardwave.6" w="3rem" />
     }
 
     return (
@@ -97,7 +97,7 @@ export const LoginPage = () => {
         }
 
         return [
-            { text: 'Ward', color: 'cyan' },
+            { text: 'Ward', color: 'wardwave.5' },
             { text: 'wave', color: 'white' }
         ]
     }, [authStatus])
@@ -114,7 +114,7 @@ export const LoginPage = () => {
                 </Group>
 
                 {!authStatus && (
-                    <Badge color="cyan" mt={10} size="lg" variant="filled">
+                    <Badge color="wardwave" mt={10} size="lg" variant="filled">
                         Server is not responding. Check logs.
                     </Badge>
                 )}

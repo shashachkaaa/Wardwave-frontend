@@ -74,7 +74,7 @@ export const UserUsageBarchartWidget = (props: IProps) => {
             size: '600px',
             title: (
                 <BaseOverlayHeader
-                    iconColor="teal"
+                    iconColor="wardwave"
                     IconComponent={TbChartBar}
                     iconVariant="soft"
                     subtitle={`Σ ${prettifyBytesUtil(totalDayTraffic)}`}

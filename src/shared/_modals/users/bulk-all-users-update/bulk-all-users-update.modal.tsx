@@ -213,7 +213,7 @@ export const BulkAllUsersUpdateModal = NiceModal.create(() => {
 
                 <ModalFooter isMobile={isMobile}>
                     <Button
-                        color="cyan"
+                        color="wardwave"
                         leftSection={<PiFloppyDiskDuotone size="16px" />}
                         loading={isUpdatePending}
                         onClick={() => {

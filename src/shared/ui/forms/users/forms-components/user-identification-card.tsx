@@ -238,7 +238,7 @@ export const UserIdentificationCard = memo((props: IProps) => {
                         <Group gap={5} justify="center">
                             <Tooltip label={t('view-user-modal.widget.detailed-info')}>
                                 <ActionIcon
-                                    color="cyan"
+                                    color="wardwave"
                                     onClick={() =>
                                         showModal('users_detailedUserInfoDrawer', {
                                             userId: user.id
@@ -253,7 +253,7 @@ export const UserIdentificationCard = memo((props: IProps) => {
 
                             <Tooltip label={t('view-user-modal.widget.accessible-nodes')}>
                                 <ActionIcon
-                                    color="cyan"
+                                    color="wardwave"
                                     onClick={() => {
                                         showModal('users_userAccessibleNodesModal', {
                                             userId: user.id
@@ -468,8 +468,8 @@ export const UserIdentificationCard = memo((props: IProps) => {
 
                         {lastConnectedNode && (
                             <Paper
-                                bd="1px solid rgba(6, 182, 212, 0.2)"
-                                bg="rgba(6, 182, 212, 0.08)"
+                                bd="1px solid rgba(139, 92, 246, 0.2)"
+                                bg="rgba(139, 92, 246, 0.08)"
                                 p="xs"
                                 radius="md"
                                 onClick={() => {
@@ -487,7 +487,7 @@ export const UserIdentificationCard = memo((props: IProps) => {
                                     <Group align="center" gap="xs" justify="center" wrap="nowrap">
                                         {resolveCountryCode(lastConnectedNode.countryCode, 20)}
 
-                                        <Text c="cyan.5" fw={600} size="sm" truncate>
+                                        <Text c="wardwave.5" fw={600} size="sm" truncate>
                                             {lastConnectedNode.name}
                                         </Text>
                                     </Group>

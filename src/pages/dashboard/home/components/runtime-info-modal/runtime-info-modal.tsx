@@ -95,7 +95,7 @@ export function RuntimeInfoModalContent() {
                         title="Heap"
                     />
                     <MetricEntry
-                        color="cyan"
+                        color="wardwave"
                         description={
                             <Trans
                                 components={TRANS_COMPONENTS}

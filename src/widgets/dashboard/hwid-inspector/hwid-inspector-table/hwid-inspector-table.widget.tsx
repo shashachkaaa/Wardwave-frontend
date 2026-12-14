@@ -117,17 +117,17 @@ export function HwidInspectorTableWidget() {
         }),
         mantineTopToolbarProps: {
             style: {
-                '--mrt-base-background-color': '#1b2027'
+                '--mrt-base-background-color': '#202028'
             }
         },
         mantineTableHeadProps: {
             style: {
-                '--mrt-base-background-color': '#1b2027'
+                '--mrt-base-background-color': '#202028'
             }
         },
         mantineBottomToolbarProps: {
             style: {
-                '--mrt-base-background-color': '#1b2027'
+                '--mrt-base-background-color': '#202028'
             }
         },
         mantinePaperProps: {
@@ -225,7 +225,7 @@ export function HwidInspectorTableWidget() {
                 }
                 icon={<TbDeviceAnalytics size={24} />}
                 iconProps={{
-                    color: 'cyan',
+                    color: 'wardwave',
                     variant: 'soft'
                 }}
                 title={t('hwid-inspector-table.widget.hwid-devices-list')}

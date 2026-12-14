@@ -14,7 +14,7 @@ import {
 import classes from './qr-code-builder.module.css'
 
 const SWATCHES = [
-    '#3CC9DB',
+    '#C4B5FD',
     '#A78BFA',
     '#38BDF8',
     '#FB923C',
@@ -35,7 +35,7 @@ const SWATCHES = [
 const BG_SWATCHES = [
     '#000000',
     '#0D1117',
-    '#161B22',
+    '#18181F',
     '#1A1B26',
     '#1E1E2E',
     '#1E293B',
@@ -59,8 +59,8 @@ interface IProps {
 export function QrCodeBuilder({ data, title }: IProps) {
     const { t } = useTranslation()
 
-    const [fgColor, setFgColor] = useState('#3CC9DB')
-    const [bgColor, setBgColor] = useState('#161B22')
+    const [fgColor, setFgColor] = useState('#C4B5FD')
+    const [bgColor, setBgColor] = useState('#18181F')
     const [copying, setCopying] = useState(false)
     const [downloading, setDownloading] = useState(false)
 

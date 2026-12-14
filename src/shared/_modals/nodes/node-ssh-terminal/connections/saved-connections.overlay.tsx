@@ -119,7 +119,7 @@ export const SavedConnectionsList = (props: IListProps) => {
                                 {connection.nodeName}
                             </Text>
                             {connection.isCurrent && (
-                                <Badge color="cyan" ml="auto" size="xs" variant="soft">
+                                <Badge color="wardwave" ml="auto" size="xs" variant="soft">
                                     {t('node-ssh.connections-current')}
                                 </Badge>
                             )}

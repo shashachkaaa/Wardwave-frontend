@@ -27,12 +27,12 @@ function FilterTab(props: ITabProps) {
     const { count, icon, isActive, label, onClick } = props
     return (
         <Button
-            color={isActive ? 'cyan' : 'gray'}
+            color={isActive ? 'wardwave' : 'gray'}
             leftSection={icon}
             onClick={onClick}
             rightSection={
                 <Badge
-                    color={isActive ? 'cyan' : 'gray'}
+                    color={isActive ? 'wardwave' : 'gray'}
                     radius="sm"
                     size="sm"
                     variant={isActive ? 'soft' : 'light'}
@@ -92,7 +92,7 @@ export function TagFilterBar(props: IProps) {
             mb="xs"
             style={{
                 border: '1px solid rgb(255, 255, 255, 0.08)',
-                background: '#1b1f26'
+                background: '#202028'
             }}
         >
             <Group gap="xs" p="xs" wrap="nowrap">

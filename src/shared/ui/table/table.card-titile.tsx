@@ -55,7 +55,7 @@ export const CardTitle = forwardRef<HTMLDivElement, CardTitleProps>(
                             >
                                 <ActionIcon
                                     className={classes.actionIcon}
-                                    color="cyan"
+                                    color="wardwave"
                                     size="input-md"
                                     variant="soft"
                                     {...iconProps}

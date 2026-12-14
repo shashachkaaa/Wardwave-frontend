@@ -133,7 +133,7 @@ export const SubpageConfigEditorPageComponent = (props: Props) => {
         notifications.show({
             id: 'import-config',
             loading: true,
-            color: 'cyan',
+            color: 'wardwave',
             title: t('subpage-config-editor-page.component.importing-config'),
             message: t('subpage-config-editor-page.component.this-may-take-a-while'),
             autoClose: false,
@@ -352,7 +352,7 @@ export const SubpageConfigEditorPageComponent = (props: Props) => {
                 }
                 className={styles.headerCard}
                 customThemeIcon={
-                    <ThemeIcon color="cyan" size="lg" variant="soft">
+                    <ThemeIcon color="wardwave" size="lg" variant="soft">
                         <TbPalette size={24} />
                     </ThemeIcon>
                 }

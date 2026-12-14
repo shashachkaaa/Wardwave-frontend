@@ -292,7 +292,7 @@
 .appIconSvg {
     width: 18px;
     height: 18px;
-    color: var(--mantine-color-cyan-4);
+    color: var(--mantine-color-wardwave-4);
 }
 
 .appIconSvg svg {
@@ -369,7 +369,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--mantine-color-cyan-6);
+    background: var(--mantine-color-wardwave-6);
     border-radius: 50%;
     color: white;
 }

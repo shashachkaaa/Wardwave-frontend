@@ -48,7 +48,7 @@ export const getRuntimeSummaryMetrics = (
             IconComponent: PiMemoryDuotone,
             title: t('pm2-metrics.total-memory'),
             iconVariant: 'soft',
-            iconColor: 'cyan'
+            iconColor: 'wardwave'
         },
         {
             value: prettifyBytesUtil(totalHeapUsed, true),

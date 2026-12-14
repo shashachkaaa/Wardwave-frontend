@@ -101,7 +101,7 @@ export const ConnectionSetupScreen = (props: IProps) => {
                             {nodeKey.algo}
                         </Badge>
                         {nodeKey.imported && (
-                            <Badge color="cyan" size="sm" variant="soft">
+                            <Badge color="wardwave" size="sm" variant="soft">
                                 {t('node-ssh.key-imported')}
                             </Badge>
                         )}

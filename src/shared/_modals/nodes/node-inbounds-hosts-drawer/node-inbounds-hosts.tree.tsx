@@ -214,7 +214,7 @@ export function NodeInboundsHostsTree(props: IProps) {
                 {meta?.kind === 'inbound' && (
                     <Group gap={4} ml="auto" style={{ flexShrink: 0 }} wrap="nowrap">
                         <Badge
-                            color={meta.active ? 'cyan' : 'gray'}
+                            color={meta.active ? 'wardwave' : 'gray'}
                             radius="sm"
                             size="xs"
                             variant="light"

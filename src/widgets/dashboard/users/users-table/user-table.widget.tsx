@@ -146,17 +146,17 @@ export function UserTableWidget() {
         }),
         mantineTopToolbarProps: {
             style: {
-                '--mrt-base-background-color': '#1b2027'
+                '--mrt-base-background-color': '#202028'
             }
         },
         mantineTableHeadProps: {
             style: {
-                '--mrt-base-background-color': '#1b2027'
+                '--mrt-base-background-color': '#202028'
             }
         },
         mantineBottomToolbarProps: {
             style: {
-                '--mrt-base-background-color': '#1b2027'
+                '--mrt-base-background-color': '#202028'
             }
         },
         mantinePaperProps: {
@@ -182,12 +182,12 @@ export function UserTableWidget() {
         enableRowSelection: true,
         mantineSelectCheckboxProps: {
             size: 'md',
-            color: 'cyan',
+            color: 'wardwave',
             variant: 'outline'
         },
         mantineSelectAllCheckboxProps: {
             size: 'md',
-            color: 'cyan',
+            color: 'wardwave',
             variant: 'outline'
         },
         enableColumnPinning: true,

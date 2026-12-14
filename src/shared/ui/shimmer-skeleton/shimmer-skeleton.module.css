@@ -13,9 +13,9 @@
     background: linear-gradient(
         90deg,
         transparent 0%,
-        rgba(6, 182, 212, 0.04) 25%,
-        rgba(6, 182, 212, 0.08) 50%,
-        rgba(6, 182, 212, 0.04) 75%,
+        rgba(139, 92, 246, 0.04) 25%,
+        rgba(139, 92, 246, 0.08) 50%,
+        rgba(139, 92, 246, 0.04) 75%,
         transparent 100%
     );
     animation: shimmer 1.5s ease-in-out infinite;

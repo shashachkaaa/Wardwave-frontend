@@ -188,7 +188,7 @@ export const NodeSystemCardWidget = memo((props: IProps) => {
                                     >
                                         {t('common.field.interface')}
                                     </Text>
-                                    <Badge color="cyan" ff="monospace" size="xs" variant="soft">
+                                    <Badge color="wardwave" ff="monospace" size="xs" variant="soft">
                                         {interfaceData.name}
                                     </Badge>
                                 </Group>

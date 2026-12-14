@@ -67,7 +67,7 @@ export function HwidInspectorMetrics() {
             >
                 <Group align="center" gap="sm" justify="space-between" mb="lg" wrap="nowrap">
                     <Group align="center" gap="sm" style={{ minWidth: 0 }} wrap="nowrap">
-                        <ThemeIcon color="cyan" radius="md" size="lg" variant="soft">
+                        <ThemeIcon color="wardwave" radius="md" size="lg" variant="soft">
                             <TbChartArcs3 size="20px" />
                         </ThemeIcon>
                         <Text fw={600} lineClamp={1} size="lg">

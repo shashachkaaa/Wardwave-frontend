@@ -142,7 +142,7 @@ export const NodeIpsEditor = <
                         }
                     >
                         <ActionIcon
-                            color="cyan"
+                            color="wardwave"
                             disabled={isFull}
                             onClick={handleAdd}
                             size="lg"

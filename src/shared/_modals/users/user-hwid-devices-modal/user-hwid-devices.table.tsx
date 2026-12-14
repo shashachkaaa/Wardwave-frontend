@@ -116,7 +116,7 @@ export const UserHwidDevicesTable = (props: IProps) => {
             (device) =>
                 device.requestIp ? (
                     <Anchor
-                        c="cyan"
+                        c="wardwave"
                         ff="monospace"
                         href={`https://ipinfo.io/${device.requestIp}`}
                         rel="noopener noreferrer"
