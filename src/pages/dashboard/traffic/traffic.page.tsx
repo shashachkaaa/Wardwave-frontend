@@ -24,6 +24,7 @@ import { useState } from 'react'
 import {
     TbCheck,
     TbClock,
+    TbCode,
     TbDeviceAnalytics,
     TbExternalLink,
     TbEye,
@@ -39,6 +40,8 @@ import {
 
 import { instance } from '@shared/api/axios'
 import { trafficPages, TrafficSection } from '@shared/constants/traffic-pages'
+import { TemplateInfoPopoverShared } from '@shared/ui/popovers'
+import { QuotaVariables } from '@shared/ui/popovers/template-info-popover/quota-variables'
 import { Page } from '@shared/ui/page'
 import { CompoundDrawerShared } from '@shared/ui/compound-drawer/compound-drawer.shared'
 import { DrawerFooter } from '@shared/ui/drawer-footer'
@@ -258,6 +261,8 @@ function Editor({
                         <>
                             <TextInput
                                 label="Сообщение для клиента"
+                                leftSection={<TemplateInfoPopoverShared />}
+                                placeholder={'Осталось {{QUOTA_LEFT_GB}} ГиБ'}
                                 value={r.message}
                                 onChange={(e) => patch({ message: e.target.value })}
                             />
@@ -676,6 +681,22 @@ export function TrafficPage({ tab }: { tab: TrafficSection }) {
                                                 <Entity.Menu
                                                     label={'Действия с правилом «' + r.name + '»'}
                                                 >
+                                                    {tab === 'quota' && (
+                                                        <Menu.Item
+                                                            leftSection={<TbCode size={16} />}
+                                                            onClick={() =>
+                                                                modals.open({
+                                                                    zIndex: 400,
+                                                                    title: r.name,
+                                                                    children: (
+                                                                        <QuotaVariables id={r.id} />
+                                                                    )
+                                                                })
+                                                            }
+                                                        >
+                                                            Переменные квоты
+                                                        </Menu.Item>
+                                                    )}
                                                     {!r.enabled && (
                                                         <Menu.Item
                                                             disabled={busy}

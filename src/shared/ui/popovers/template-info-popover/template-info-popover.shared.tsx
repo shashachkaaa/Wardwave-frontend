@@ -9,6 +9,8 @@ import { useIsMobile } from '@shared/hooks'
 import { CopyableCodeBlock } from '@shared/ui/copyable-code-block'
 import { BaseOverlayHeader } from '@shared/ui/overlays/base-overlay-header'
 
+import { QuotaVariables } from './quota-variables'
+
 interface IProps {
     templateKeys?: readonly TemplateKeys[] | readonly TSubscriptionPageTemplateKey[]
 }
@@ -32,6 +34,7 @@ export const TemplateInfoPopoverShared = (props: IProps) => {
                         {t('template-info-popover.shared.available-variables-are-listed-below')}
                     </Text>
 
+                    {!props.templateKeys && <QuotaVariables />}
                     <SimpleGrid cols={{ base: 1, xs: 2 }} key="template-keys" spacing="xs">
                         {templateKeys.map((key) => (
                             <CopyableCodeBlock key={key} size="small" value={`{{${key}}}`} />
@@ -43,7 +46,7 @@ export const TemplateInfoPopoverShared = (props: IProps) => {
             fullScreen: isMobile,
             title: (
                 <BaseOverlayHeader
-                    iconColor="lime"
+                    iconColor="wardwave"
                     IconComponent={TbInfoSquare}
                     iconVariant="soft"
                     title={t('template-info-popover.shared.template-variables')}
@@ -53,7 +56,12 @@ export const TemplateInfoPopoverShared = (props: IProps) => {
     }
 
     return (
-        <ActionIcon color="lime" onClick={handleClick} variant="transparent">
+        <ActionIcon
+            aria-label={t('template-info-popover.shared.template-variables')}
+            color="wardwave"
+            onClick={handleClick}
+            variant="transparent"
+        >
             <TbInfoSquare size="20px" />
         </ActionIcon>
     )
