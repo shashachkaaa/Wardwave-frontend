@@ -1,11 +1,11 @@
 import {
+    ActionIcon,
     Alert,
-    Anchor,
     Badge,
     Button,
-    Card,
     Group,
     Loader,
+    Menu,
     MultiSelect,
     NumberInput,
     Select,
@@ -14,16 +14,37 @@ import {
     TagsInput,
     Text,
     TextInput,
-    Title
+    ThemeIcon,
+    Tooltip
 } from '@mantine/core'
+import { modals } from '@mantine/modals'
 import { useQuery } from '@tanstack/react-query'
 import { isAxiosError } from 'axios'
 import { useState } from 'react'
+import {
+    TbCheck,
+    TbClock,
+    TbDeviceAnalytics,
+    TbExternalLink,
+    TbEye,
+    TbPencil,
+    TbPlayerPlay,
+    TbPlus,
+    TbPower,
+    TbRefresh,
+    TbSearch,
+    TbServer,
+    TbTrash
+} from 'react-icons/tb'
 
 import { instance } from '@shared/api/axios'
-
-import { Page } from '@shared/ui'
 import { trafficPages, TrafficSection } from '@shared/constants/traffic-pages'
+import { Page } from '@shared/ui/page'
+import { CompoundDrawerShared } from '@shared/ui/compound-drawer/compound-drawer.shared'
+import { DrawerFooter } from '@shared/ui/drawer-footer'
+import { EntityCardShared as Entity } from '@shared/ui/entity-card'
+import { PageHeaderShared } from '@shared/ui/page-header'
+import { SectionCard } from '@shared/ui/section-card'
 
 type Kind = Exclude<TrafficSection, 'log'>
 interface Rule {
@@ -110,46 +131,51 @@ function Editor({
     const move = r.kind === 'quota' || r.kind === 'automation'
     const target = r.kind !== 'ban' && r.kind !== 'status'
     return (
-        <Stack>
-            <TextInput
-                label="Название"
-                maxLength={80}
-                required
-                value={r.name}
-                onChange={(e) => patch({ name: e.target.value })}
-            />
-            {r.kind === 'ban' ? (
-                <Group grow>
-                    <Select
-                        label="Тип"
-                        allowDeselect={false}
-                        data={[
-                            { value: 'ip', label: 'IP или CIDR' },
-                            { value: 'hwid', label: 'HWID' }
-                        ]}
-                        value={r.by}
-                        onChange={(by) => patch({ by: by ?? 'ip' })}
-                    />
-                    <TextInput
-                        label="Значение"
-                        value={r.value}
-                        onChange={(e) => patch({ value: e.target.value })}
-                    />
-                </Group>
-            ) : (
-                <MultiSelect
-                    searchable
-                    label="Ноды"
-                    placeholder={
-                        r.kind === 'status' || r.kind === 'speed' ? 'Выберите ноды' : 'Все ноды'
-                    }
-                    data={choices(data.nodes)}
-                    value={r.nodes}
-                    onChange={(nodes) => patch({ nodes })}
+        <SectionCard.Root>
+            <Stack gap="sm">
+                <Text fw={600}>Основные настройки</Text>
+                <TextInput
+                    data-autofocus
+                    label="Название"
+                    maxLength={80}
+                    required
+                    value={r.name}
+                    onChange={(e) => patch({ name: e.target.value })}
                 />
-            )}
+                {r.kind === 'ban' ? (
+                    <Group grow>
+                        <Select
+                            label="Тип"
+                            allowDeselect={false}
+                            data={[
+                                { value: 'ip', label: 'IP или CIDR' },
+                                { value: 'hwid', label: 'HWID' }
+                            ]}
+                            value={r.by}
+                            onChange={(by) => patch({ by: by ?? 'ip' })}
+                        />
+                        <TextInput
+                            label="Значение"
+                            value={r.value}
+                            onChange={(e) => patch({ value: e.target.value })}
+                        />
+                    </Group>
+                ) : (
+                    <MultiSelect
+                        searchable
+                        label="Ноды"
+                        placeholder={
+                            r.kind === 'status' || r.kind === 'speed' ? 'Выберите ноды' : 'Все ноды'
+                        }
+                        data={choices(data.nodes)}
+                        value={r.nodes}
+                        onChange={(nodes) => patch({ nodes })}
+                    />
+                )}
+            </Stack>
             {target && (
-                <>
+                <Stack gap="sm">
+                    <Text fw={600}>Условия применения</Text>
                     <SimpleGrid cols={{ base: 1, sm: 2 }}>
                         <Select
                             label={move ? 'Основной сквад' : 'Фильтр по скваду'}
@@ -242,36 +268,133 @@ function Editor({
                             />
                         </>
                     )}
-                </>
+                </Stack>
             )}
-            <SimpleGrid cols={{ base: 1, sm: 3 }}>
-                <NumberInput
-                    label="От, час UTC"
-                    value={r.start}
-                    min={0}
-                    max={23}
-                    allowDecimal={false}
-                    onChange={(v) => patch({ start: Number(v) })}
-                />
-                <NumberInput
-                    label="До, час UTC"
-                    value={r.end}
-                    min={0}
-                    max={24}
-                    allowDecimal={false}
-                    onChange={(v) => patch({ end: Number(v) })}
-                />
-                <TextInput
-                    label="Действует до, UTC"
-                    type="datetime-local"
-                    value={r.until?.slice(0, 16) ?? ''}
-                    onChange={(e) =>
-                        patch({
-                            until: e.target.value ? e.target.value + ':00Z' : undefined
-                        })
-                    }
-                />
-            </SimpleGrid>
+            <Stack gap="sm">
+                <Text fw={600}>Расписание</Text>
+                <SimpleGrid cols={{ base: 1, sm: 3 }}>
+                    <NumberInput
+                        label="От, час UTC"
+                        value={r.start}
+                        min={0}
+                        max={23}
+                        allowDecimal={false}
+                        onChange={(v) => patch({ start: Number(v) })}
+                    />
+                    <NumberInput
+                        label="До, час UTC"
+                        value={r.end}
+                        min={0}
+                        max={24}
+                        allowDecimal={false}
+                        onChange={(v) => patch({ end: Number(v) })}
+                    />
+                    <TextInput
+                        label="Действует до, UTC"
+                        type="datetime-local"
+                        value={r.until?.slice(0, 16) ?? ''}
+                        onChange={(e) =>
+                            patch({
+                                until: e.target.value ? e.target.value + ':00Z' : undefined
+                            })
+                        }
+                    />
+                </SimpleGrid>
+            </Stack>
+        </SectionCard.Root>
+    )
+}
+
+function summary(r: Rule, data: Dashboard) {
+    const squad = (id?: string) => data.squads.find((s) => s.uuid === id)?.name
+    return [
+        r.username,
+        r.tag,
+        r.value,
+        [squad(r.squad), squad(r.fallback)].filter(Boolean).join(' → '),
+        r.gib ? r.gib + ' ГиБ' : '',
+        r.kind === 'speed' ? '↓ ' + r.down + ' ↑ ' + r.up + ' Кбит/с' : '',
+        r.moved ? 'В запасном скваде — ' + r.moved : '',
+        r.until ? 'До ' + new Date(r.until).toLocaleString() : '',
+        ...data.nodes.filter((n) => r.nodes.includes(n.uuid)).map((n) => n.name)
+    ]
+        .filter(Boolean)
+        .join(' · ')
+}
+
+function Monitoring({ data }: { data: Dashboard }) {
+    const online = data.nodes.filter((n) => n.isConnected && !n.isDisabled).length
+    return (
+        <Stack>
+            <SectionCard.Root>
+                <Group justify="space-between">
+                    <Group gap="xs">
+                        <TbServer size={20} />
+                        <Text fw={600}>Ноды</Text>
+                    </Group>
+                    <Badge variant="light">
+                        В сети {online} из {data.nodes.length}
+                    </Badge>
+                </Group>
+                {data.nodes.length === 0 ? (
+                    <Text size="sm" c="dimmed">
+                        Ноды ещё не добавлены
+                    </Text>
+                ) : (
+                    <SimpleGrid cols={{ base: 1, md: 2, xl: 3 }} spacing="xs">
+                        {data.nodes.map((n) => {
+                            const active = n.isConnected && !n.isDisabled
+                            return (
+                                <Entity.Root key={n.uuid} isActive={active}>
+                                    <Entity.Header>
+                                        <Entity.Icon color={active ? 'wardwave' : 'gray'}>
+                                            <TbServer size={18} />
+                                        </Entity.Icon>
+                                        <Entity.Content title={n.name} subtitle={n.countryCode} />
+                                    </Entity.Header>
+                                    <Badge
+                                        variant="light"
+                                        color={
+                                            active ? 'wardwave' : n.isDisabled ? 'gray' : 'orange'
+                                        }
+                                        style={{ flexShrink: 0 }}
+                                    >
+                                        {n.isDisabled
+                                            ? 'Выключена'
+                                            : active
+                                              ? 'В сети'
+                                              : 'Недоступна'}
+                                    </Badge>
+                                </Entity.Root>
+                            )
+                        })}
+                    </SimpleGrid>
+                )}
+            </SectionCard.Root>
+            <SectionCard.Root gap="sm">
+                <Group gap="xs">
+                    <TbDeviceAnalytics size={20} />
+                    <Text fw={600}>Последние события</Text>
+                </Group>
+                {data.events.length === 0 && (
+                    <Text size="sm" c="dimmed">
+                        Событий пока нет
+                    </Text>
+                )}
+                {data.events.map((event) => (
+                    <Group key={event.id} gap="xs" align="flex-start" wrap="nowrap">
+                        <ThemeIcon variant="soft" size="md">
+                            <TbClock size={16} />
+                        </ThemeIcon>
+                        <Stack gap={2} style={{ minWidth: 0, overflowWrap: 'anywhere' }}>
+                            <Text size="sm">{event.message}</Text>
+                            <Text size="xs" c="dimmed">
+                                {new Date(event.createdAt).toLocaleString()}
+                            </Text>
+                        </Stack>
+                    </Group>
+                ))}
+            </SectionCard.Root>
         </Stack>
     )
 }
@@ -282,7 +405,8 @@ export function TrafficPage({ tab }: { tab: TrafficSection }) {
     const [notice, setNotice] = useState('')
     const [error, setError] = useState('')
     const [busy, setBusy] = useState(false)
-    const { data, isError, refetch } = useQuery({
+    const [search, setSearch] = useState('')
+    const { data, isError, isFetching, refetch } = useQuery({
         queryKey: ['traffic-rules'],
         refetchInterval: 30000,
         queryFn: async () => (await instance.get<{ response: Dashboard }>(base)).data.response
@@ -309,6 +433,7 @@ export function TrafficPage({ tab }: { tab: TrafficSection }) {
         execute(async () => {
             if (draft?.id) await instance.put(base + '/' + draft.id, draft)
             else await instance.post(base, draft)
+            setSearch('')
             edit(null)
             return 'Сохранено в выключенном состоянии. Проверьте выборку перед включением.'
         })
@@ -330,225 +455,333 @@ export function TrafficPage({ tab }: { tab: TrafficSection }) {
                 ? 'Включено. Автоматический расчёт выполняется каждую минуту.'
                 : 'Готово'
         })
+    const Icon = trafficPages[tab].icon
+    const rules = data?.rules.filter((r) => r.kind === tab) ?? []
+    const startEdit = (rule: Rule) => {
+        setNotice('')
+        setError('')
+        edit(rule)
+    }
+    const sync = () =>
+        execute(async () => {
+            const result = await instance.post(base + '/sync')
+            if (result.data.response.errors)
+                return (
+                    'Ошибок при выполнении: ' +
+                    result.data.response.errors +
+                    '. Проверьте мониторинг.'
+                )
+            return 'Расчёт завершён. Результаты в мониторинге.'
+        })
+    const confirm = (r: Rule, op: 'delete' | 'enable' | 'disable') => {
+        const verb = { delete: 'Удалить', enable: 'Включить', disable: 'Отключить' }[op]
+        modals.openConfirmModal({
+            title: verb + ' правило?',
+            children: (
+                <Text size="sm" style={{ overflowWrap: 'anywhere' }}>
+                    {r.name} · #{r.id}
+                </Text>
+            ),
+            labels: { cancel: 'Отмена', confirm: verb },
+            confirmProps: { color: op === 'delete' ? 'red' : 'wardwave' },
+            onConfirm: () => void action(r, op)
+        })
+    }
+    const query = search.trim().toLowerCase()
+    const visible =
+        data && query
+            ? rules.filter((r) =>
+                  [r.name, r.id, summary(r, data)].join(' ').toLowerCase().includes(query)
+              )
+            : rules
     return (
         <Page title={title}>
-            <Stack maw={1100} mx="auto" style={{ overflowWrap: 'anywhere' }}>
-                <Title order={2}>{title}</Title>
-                {isError && <Alert color="red">Не удалось загрузить правила</Alert>}
-                {!data && !isError && <Loader />}
-                {data && (
+            <PageHeaderShared
+                title={title}
+                icon={<Icon size={24} />}
+                wrapActions
+                actions={
                     <>
-                        {error && <Alert color="red">{error}</Alert>}
-                        {notice && <Alert color="teal">{notice}</Alert>}
-                        {tab === 'log' ? (
+                        {tab === 'status' && (
+                            <Tooltip label="Публичная страница" withArrow>
+                                <ActionIcon
+                                    aria-label="Публичная страница"
+                                    component="a"
+                                    href="/api/traffic-status"
+                                    target="_blank"
+                                    rel="noopener"
+                                    size="input-md"
+                                    variant="soft"
+                                >
+                                    <TbExternalLink size={23} />
+                                </ActionIcon>
+                            </Tooltip>
+                        )}
+                        <Tooltip label="Обновить" withArrow>
+                            <ActionIcon
+                                aria-label="Обновить"
+                                variant="soft"
+                                size="input-md"
+                                onClick={() => void refetch()}
+                                loading={isFetching}
+                            >
+                                <TbRefresh size={24} />
+                            </ActionIcon>
+                        </Tooltip>
+                        {data && tab !== 'log' && (
                             <>
-                                <SimpleGrid cols={{ base: 1, sm: 3 }}>
-                                    {data.nodes.map((n) => (
-                                        <Card key={n.uuid} withBorder>
-                                            <Text>
-                                                {n.name} · {n.countryCode}
-                                            </Text>
-                                            <Badge
-                                                color={
-                                                    n.isConnected && !n.isDisabled
-                                                        ? 'teal'
-                                                        : 'orange'
-                                                }
-                                            >
-                                                {n.isDisabled
-                                                    ? 'Выключена'
-                                                    : n.isConnected
-                                                      ? 'В сети'
-                                                      : 'Недоступна'}
-                                            </Badge>
-                                        </Card>
-                                    ))}
-                                </SimpleGrid>
-                                <Text fw={600}>Последние события</Text>
-                                {data.events.map((event) => (
-                                    <Text key={event.id} size="sm">
-                                        {new Date(event.createdAt).toLocaleString()} ·{' '}
-                                        {event.message}
-                                    </Text>
-                                ))}
-                            </>
-                        ) : (
-                            <>
-                                <Text size="sm" c="dimmed">
-                                    {details[tab]}
-                                </Text>
-                                {draft ? (
-                                    <>
-                                        <Editor value={draft} update={edit} data={data} />
-                                        <Group justify="end">
-                                            <Button variant="default" onClick={() => edit(null)}>
-                                                Отмена
-                                            </Button>
-                                            <Button loading={busy} onClick={save}>
-                                                Сохранить
-                                            </Button>
-                                        </Group>
-                                    </>
-                                ) : (
-                                    <>
-                                        <Group justify="space-between">
-                                            <Button
-                                                onClick={() => {
-                                                    edit(blank(tab))
-                                                    setNotice('')
-                                                    setError('')
-                                                }}
-                                            >
-                                                Создать правило
-                                            </Button>
-                                            {tab === 'status' && (
-                                                <Anchor
-                                                    href="/api/traffic-status"
-                                                    target="_blank"
-                                                    rel="noopener"
-                                                >
-                                                    Публичная страница ↗
-                                                </Anchor>
-                                            )}
-                                            <Button
-                                                variant="light"
-                                                loading={busy}
-                                                onClick={() =>
-                                                    execute(async () => {
-                                                        const result = await instance.post(
-                                                            base + '/sync'
-                                                        )
-                                                        if (result.data.response.errors)
-                                                            return (
-                                                                'Ошибок при выполнении: ' +
-                                                                result.data.response.errors +
-                                                                '. Проверьте мониторинг.'
-                                                            )
-                                                        return 'Расчёт завершён. Результаты в мониторинге.'
-                                                    })
-                                                }
-                                            >
-                                                Запустить активные правила
-                                            </Button>
-                                        </Group>
-                                        {!data.rules.some((r) => r.kind === tab) && (
-                                            <Text c="dimmed" py="xl" ta="center">
-                                                Правил пока нет
-                                            </Text>
-                                        )}
-                                        {data.rules
-                                            .filter((r) => r.kind === tab)
-                                            .map((r) => (
-                                                <Card key={r.id} withBorder>
-                                                    <Group justify="space-between">
-                                                        <Text fw={600}>
-                                                            #{r.id} · {r.name}
-                                                        </Text>
-                                                        <Badge color={r.enabled ? 'teal' : 'gray'}>
-                                                            {r.enabled ? 'Включено' : 'Выключено'}
-                                                        </Badge>
-                                                    </Group>
-                                                    <Text size="sm" c="dimmed">
-                                                        {[
-                                                            r.username,
-                                                            r.tag,
-                                                            r.value,
-                                                            r.gib ? r.gib + ' ГиБ' : '',
-                                                            r.kind === 'speed'
-                                                                ? '↓ ' +
-                                                                  r.down +
-                                                                  ' ↑ ' +
-                                                                  r.up +
-                                                                  ' Кбит/с'
-                                                                : '',
-                                                            r.moved
-                                                                ? 'В запасном скваде — ' + r.moved
-                                                                : '',
-                                                            r.until
-                                                                ? 'До ' +
-                                                                  new Date(r.until).toLocaleString()
-                                                                : '',
-                                                            ...data.nodes
-                                                                .filter((n) =>
-                                                                    r.nodes.includes(n.uuid)
-                                                                )
-                                                                .map((n) => n.name)
-                                                        ]
-                                                            .filter(Boolean)
-                                                            .join(' · ')}
+                                <Tooltip label="Запустить все активные правила" withArrow>
+                                    <ActionIcon
+                                        aria-label="Запустить все активные правила"
+                                        size="input-md"
+                                        variant="soft"
+                                        disabled={busy}
+                                        onClick={() =>
+                                            modals.openConfirmModal({
+                                                title: 'Запустить активные правила?',
+                                                children: (
+                                                    <Text size="sm">
+                                                        Панель выполнит правила из всех разделов,
+                                                        включая те, которые могут изменить сквады
+                                                        пользователей.
                                                     </Text>
-                                                    <Group mt="md" gap="xs">
-                                                        {tab !== 'ban' && tab !== 'status' && (
-                                                            <Button
-                                                                disabled={busy}
-                                                                variant="light"
-                                                                onClick={() => action(r, 'preview')}
-                                                            >
-                                                                Проверить
-                                                            </Button>
-                                                        )}
-                                                        <Button
-                                                            disabled={busy}
-                                                            variant="light"
-                                                            color={r.enabled ? 'orange' : 'teal'}
-                                                            onClick={() => {
-                                                                if (
-                                                                    window.confirm(
-                                                                        (r.enabled
-                                                                            ? 'Отключить правило'
-                                                                            : 'Включить правило') +
-                                                                            ' «' +
-                                                                            r.name +
-                                                                            '»?'
-                                                                    )
-                                                                )
-                                                                    void action(
-                                                                        r,
-                                                                        r.enabled
-                                                                            ? 'disable'
-                                                                            : 'enable'
-                                                                    )
-                                                            }}
-                                                        >
-                                                            {r.enabled ? 'Отключить' : 'Включить'}
-                                                        </Button>
-                                                        {!r.enabled && (
-                                                            <>
-                                                                <Button
-                                                                    variant="default"
-                                                                    onClick={() => edit(r)}
-                                                                >
-                                                                    Изменить
-                                                                </Button>
-                                                                <Button
-                                                                    disabled={busy}
-                                                                    variant="subtle"
-                                                                    color="red"
-                                                                    onClick={() => {
-                                                                        if (
-                                                                            window.confirm(
-                                                                                'Удалить «' +
-                                                                                    r.name +
-                                                                                    '»?'
-                                                                            )
-                                                                        )
-                                                                            void action(r, 'delete')
-                                                                    }}
-                                                                >
-                                                                    Удалить
-                                                                </Button>
-                                                            </>
-                                                        )}
-                                                    </Group>
-                                                </Card>
-                                            ))}
-                                    </>
-                                )}
+                                                ),
+                                                labels: { cancel: 'Отмена', confirm: 'Запустить' },
+                                                onConfirm: () => void sync()
+                                            })
+                                        }
+                                    >
+                                        <TbPlayerPlay size={22} />
+                                    </ActionIcon>
+                                </Tooltip>
+                                <Tooltip label="Создать правило" withArrow>
+                                    <ActionIcon
+                                        aria-label="Создать правило"
+                                        variant="soft"
+                                        size="input-md"
+                                        disabled={busy}
+                                        onClick={() => startEdit(blank(tab))}
+                                    >
+                                        <TbPlus size={24} />
+                                    </ActionIcon>
+                                </Tooltip>
                             </>
                         )}
                     </>
+                }
+            />
+            <Stack>
+                {isError && (
+                    <Alert color="red">
+                        Не удалось загрузить данные. Попробуйте обновить страницу.
+                    </Alert>
                 )}
+                {!data && !isError && <Loader mx="auto" />}
+                {error && !draft && (
+                    <Alert color="red" withCloseButton onClose={() => setError('')}>
+                        {error}
+                    </Alert>
+                )}
+                {notice && (
+                    <Alert color="wardwave" withCloseButton onClose={() => setNotice('')}>
+                        {notice}
+                    </Alert>
+                )}
+                {data &&
+                    (tab === 'log' ? (
+                        <Monitoring data={data} />
+                    ) : rules.length === 0 ? (
+                        <SectionCard.Root p="xl">
+                            <Stack align="center" gap="sm" py="xl">
+                                <ThemeIcon size={64} radius="xl" variant="soft">
+                                    <Icon size={32} />
+                                </ThemeIcon>
+                                <Text fw={600} size="lg">
+                                    Правил пока нет
+                                </Text>
+                                <Text ta="center" size="sm" c="dimmed" maw={520}>
+                                    {details[tab]}
+                                </Text>
+                                <Button
+                                    variant="light"
+                                    mt="xs"
+                                    leftSection={<TbPlus size={18} />}
+                                    disabled={busy}
+                                    onClick={() => startEdit(blank(tab))}
+                                >
+                                    Создать правило
+                                </Button>
+                            </Stack>
+                        </SectionCard.Root>
+                    ) : (
+                        <SectionCard.Root>
+                            <Group justify="space-between">
+                                <Group gap="xs">
+                                    <Text fw={600}>Правила</Text>
+                                    <Badge variant="light">{rules.length}</Badge>
+                                </Group>
+                                <TextInput
+                                    aria-label="Поиск правил"
+                                    placeholder="Поиск правил"
+                                    leftSection={<TbSearch size={16} />}
+                                    value={search}
+                                    onChange={(e) => setSearch(e.currentTarget.value)}
+                                    w={{ base: '100%', xs: 250 }}
+                                />
+                            </Group>
+                            <Stack gap="xs" data-drag-handle="hidden">
+                                {visible.length === 0 && (
+                                    <Text ta="center" size="sm" c="dimmed" py="md">
+                                        Ничего не найдено
+                                    </Text>
+                                )}
+                                {visible.map((r) => {
+                                    const info = summary(r, data)
+                                    return (
+                                        <Entity.Root key={r.id} isActive={!!r.enabled}>
+                                            <Entity.Header>
+                                                <Entity.Icon
+                                                    color={r.enabled ? 'wardwave' : 'gray'}
+                                                >
+                                                    <Icon size={20} />
+                                                </Entity.Icon>
+                                                <Stack gap={2} style={{ minWidth: 0, flex: 1 }}>
+                                                    <Group gap="xs">
+                                                        <Text
+                                                            fw={600}
+                                                            ff="monospace"
+                                                            style={{ overflowWrap: 'anywhere' }}
+                                                        >
+                                                            {r.name}
+                                                        </Text>
+                                                        <Badge
+                                                            size="xs"
+                                                            variant="light"
+                                                            color={r.enabled ? 'wardwave' : 'gray'}
+                                                        >
+                                                            {r.enabled ? 'Включено' : 'Выключено'}
+                                                        </Badge>
+                                                    </Group>
+                                                    <Text
+                                                        c="dimmed"
+                                                        size="xs"
+                                                        style={{ overflowWrap: 'anywhere' }}
+                                                    >
+                                                        #{r.id}
+                                                        {info && ' · ' + info}
+                                                    </Text>
+                                                </Stack>
+                                            </Entity.Header>
+                                            <Entity.Actions>
+                                                <Entity.Menu
+                                                    label={'Действия с правилом «' + r.name + '»'}
+                                                >
+                                                    {!r.enabled && (
+                                                        <Menu.Item
+                                                            disabled={busy}
+                                                            leftSection={<TbPencil size={16} />}
+                                                            onClick={() => startEdit(r)}
+                                                        >
+                                                            Изменить
+                                                        </Menu.Item>
+                                                    )}
+                                                    {tab !== 'ban' && tab !== 'status' && (
+                                                        <Menu.Item
+                                                            disabled={busy}
+                                                            leftSection={<TbEye size={16} />}
+                                                            onClick={() =>
+                                                                void action(r, 'preview')
+                                                            }
+                                                        >
+                                                            Проверить
+                                                        </Menu.Item>
+                                                    )}
+                                                    <Menu.Item
+                                                        disabled={busy}
+                                                        leftSection={<TbPower size={16} />}
+                                                        onClick={() =>
+                                                            confirm(
+                                                                r,
+                                                                r.enabled ? 'disable' : 'enable'
+                                                            )
+                                                        }
+                                                    >
+                                                        {r.enabled ? 'Отключить' : 'Включить'}
+                                                    </Menu.Item>
+                                                    {!r.enabled && (
+                                                        <>
+                                                            <Menu.Divider />
+                                                            <Menu.Item
+                                                                color="red"
+                                                                disabled={busy}
+                                                                leftSection={<TbTrash size={16} />}
+                                                                onClick={() => confirm(r, 'delete')}
+                                                            >
+                                                                Удалить
+                                                            </Menu.Item>
+                                                        </>
+                                                    )}
+                                                </Entity.Menu>
+                                            </Entity.Actions>
+                                        </Entity.Root>
+                                    )
+                                })}
+                            </Stack>
+                        </SectionCard.Root>
+                    ))}
             </Stack>
+            {data && draft && (
+                <CompoundDrawerShared
+                    title={draft.id ? 'Изменить правило' : 'Создать правило'}
+                    drawerProps={{
+                        opened: true,
+                        position: 'right',
+                        size: 'lg',
+                        onClose: () => {
+                            if (!busy) {
+                                edit(null)
+                                setError('')
+                            }
+                        }
+                    }}
+                >
+                    <form
+                        onSubmit={(e) => {
+                            e.preventDefault()
+                            if (!busy) void save()
+                        }}
+                    >
+                        <Text c="dimmed" size="sm" p="sm">
+                            {details[draft.kind]}
+                        </Text>
+                        <Editor data={data} value={draft} update={edit} />
+                        <DrawerFooter>
+                            {error && (
+                                <Alert color="red" w="100%">
+                                    {error}
+                                </Alert>
+                            )}
+                            <Button
+                                variant="default"
+                                disabled={busy}
+                                onClick={() => {
+                                    edit(null)
+                                    setError('')
+                                }}
+                            >
+                                Отмена
+                            </Button>
+                            <Button
+                                type="submit"
+                                loading={busy}
+                                leftSection={<TbCheck size={17} />}
+                            >
+                                Сохранить
+                            </Button>
+                        </DrawerFooter>
+                    </form>
+                </CompoundDrawerShared>
+            )}
         </Page>
     )
 }

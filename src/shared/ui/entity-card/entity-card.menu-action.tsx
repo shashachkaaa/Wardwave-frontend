@@ -5,10 +5,11 @@ import { TbDots } from 'react-icons/tb'
 import classes from './entity-card.module.css'
 
 interface MenuActionProps {
+    label?: string
     children: React.ReactNode
 }
 
-export function EntityCardMenuAction({ children }: MenuActionProps) {
+export function EntityCardMenuAction({ children, label }: MenuActionProps) {
     const uuid = useId()
     const [opened, handlers] = useDisclosure()
 
@@ -25,6 +26,7 @@ export function EntityCardMenuAction({ children }: MenuActionProps) {
         >
             <Menu.Target>
                 <ActionIcon
+                    aria-label={label}
                     className={classes.menuControl}
                     color={opened ? 'wardwave' : 'gray'}
                     onClick={(event) => event.stopPropagation()}
